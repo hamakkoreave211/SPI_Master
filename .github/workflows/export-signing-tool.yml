@@ -1,0 +1,20 @@
+name: Export Android signing tool
+on:
+  push:
+    branches: [android-app-development]
+    paths: ['.github/workflows/export-signing-tool.yml']
+  workflow_dispatch:
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set -eu
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0"
+          mkdir -p signing-tool
+          cp "$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" signing-tool/
+          sha256sum signing-tool/apksigner.jar > signing-tool/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-signing-tool
+          path: signing-tool/
