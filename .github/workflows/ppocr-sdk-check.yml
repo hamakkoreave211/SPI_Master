@@ -43,7 +43,31 @@ jobs:
           rootProject.name = "ppocr-android"
           include(":ppocr-sdk")
           EOF
+      - name: Download official small ONNX models
+        run: |
+          set -euo pipefail
+          assets=deploy/ppocr-android/ppocr-sdk/src/main/assets/models
+          mkdir -p "$assets/det" "$assets/rec"
+          for kind in det rec; do
+            base="https://huggingface.co/PaddlePaddle/PP-OCRv6_small_${kind}_onnx/resolve/main"
+            curl --fail --location --retry 3 "$base/inference.onnx" -o "$assets/$kind/inference.onnx"
+            test "$(wc -c < "$assets/$kind/inference.onnx")" -gt 1000000
+          done
+          curl --fail --location --retry 3 "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx/resolve/main/inference.yml" -o "$assets/rec/inference.yml"
+          test -s "$assets/rec/inference.yml"
+          sha256sum "$assets/det/inference.onnx" "$assets/rec/inference.onnx" "$assets/rec/inference.yml"
       - run: gradle -p deploy/ppocr-android :ppocr-sdk:assembleRelease --stacktrace
+      - name: Verify packaged models
+        run: |
+          python - <<'PY'
+          import zipfile, pathlib
+          aar = next(pathlib.Path("deploy/ppocr-android/ppocr-sdk/build/outputs/aar").glob("*.aar"))
+          with zipfile.ZipFile(aar) as z:
+              for name in ("det/inference.onnx", "rec/inference.onnx", "rec/inference.yml"):
+                  info = z.getinfo("assets/models/" + name)
+                  assert info.file_size > (1000000 if name.endswith(".onnx") else 0)
+                  print(name, info.file_size)
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: ppocr-sdk-aar
