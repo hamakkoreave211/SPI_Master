@@ -23,6 +23,26 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
+      - name: Configure standard repositories for isolated SDK build
+        run: |
+          cat > deploy/ppocr-android/settings.gradle.kts <<'EOF'
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "ppocr-android"
+          include(":ppocr-sdk")
+          EOF
       - run: gradle -p deploy/ppocr-android :ppocr-sdk:assembleRelease --stacktrace
       - uses: actions/upload-artifact@v4
         with:
