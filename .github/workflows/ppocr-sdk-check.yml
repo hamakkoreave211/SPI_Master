@@ -1,0 +1,31 @@
+name: PaddleOCR SDK compatibility check
+on:
+  workflow_dispatch:
+  push:
+    branches: [android-app-development]
+    paths: ['.github/workflows/ppocr-sdk-check.yml']
+permissions:
+  contents: read
+jobs:
+  sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: PaddlePaddle/PaddleOCR
+          ref: '5cf92330404ea5860077b488557bdce2268e980e'
+          sparse-checkout: deploy/ppocr-android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
+      - run: gradle -p deploy/ppocr-android :ppocr-sdk:assembleRelease --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ppocr-sdk-aar
+          path: deploy/ppocr-android/ppocr-sdk/build/outputs/aar/*.aar
+          if-no-files-found: error
