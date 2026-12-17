@@ -1451,6 +1451,7 @@ g.drawImage(ref,pad,ry+line,rw,rh);
 try{return await new Promise((resolve,reject)=>out.toBlob(b=>b?resolve(b):reject(Error('PNG生成失敗')),'image/png'));}finally{out.width=out.height=0;}
 };
 
+if(window.SpiNative?.shareAnswer){const blob=await makePNG();const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});window.SpiNative.shareAnswer(data.split(',')[1]);prepStatus.textContent='採点画像の共有を要求したにゃ。共有先を選択してにゃ。';return;}
 if(!navigator.clipboard?.write||typeof ClipboardItem!=='function')throw Error('画像コピーAPIが利用できません。HTTPS版をChromeで開いてにゃ。');
 
 const pending=makePNG();
