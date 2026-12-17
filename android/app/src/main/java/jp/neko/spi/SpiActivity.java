@@ -17,7 +17,15 @@ public final class SpiActivity extends Activity {
  WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
  web.setWebViewClient(new WebViewClient(){
  @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){Uri u=r.getUrl();if(!"https".equals(u.getScheme())||!"appassets.androidplatform.net".equals(u.getHost()))return new WebResourceResponse("text/plain","UTF-8",new java.io.ByteArrayInputStream(new byte[0]));return loader.shouldInterceptRequest(u);}
- @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return !"https://appassets.androidplatform.net/assets/index.html".equals(r.getUrl().toString());}
+ @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
+ Uri u=r.getUrl();
+ if("https://appassets.androidplatform.net/assets/index.html".equals(u.toString()))return false;
+ String path=u.getPath();
+ if(r.isForMainFrame()&&"https".equals(u.getScheme())&&"chatgpt.com".equalsIgnoreCase(u.getHost())&&u.getUserInfo()==null&&(u.getPort()==-1||u.getPort()==443)&&path!=null&&path.matches("^/(?:c/[^/]+|g/[^/]+/c/[^/]+)(?:/.*)?$")){
+  try{startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(Exception e){android.widget.Toast.makeText(SpiActivity.this,"採点チャットを開けませんでした",android.widget.Toast.LENGTH_LONG).show();}
+ }
+ return true;
+ }
  });
  web.setWebChromeClient(new WebChromeClient(){
  @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams p){
