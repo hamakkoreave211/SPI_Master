@@ -11,6 +11,7 @@ import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions;
 import org.json.JSONObject;
 public final class SpiActivity extends Activity {
  private WebView web;
+ private PermissionRequest cameraRequest;
  private java.io.File capture;
  private ValueCallback<Uri[]> chooser;
  private final com.google.mlkit.vision.text.TextRecognizer recognizer=TextRecognition.getClient(new JapaneseTextRecognizerOptions.Builder().build());
@@ -23,6 +24,8 @@ public final class SpiActivity extends Activity {
  @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return !"appassets.androidplatform.net".equals(r.getUrl().getHost());}
  });
  web.setWebChromeClient(new WebChromeClient(){
+ @Override public void onPermissionRequest(PermissionRequest request){runOnUiThread(()->{if(!"https://appassets.androidplatform.net".equals(request.getOrigin().toString())||!java.util.Arrays.asList(request.getResources()).contains(PermissionRequest.RESOURCE_VIDEO_CAPTURE)){request.deny();return;}if(checkSelfPermission(android.Manifest.permission.CAMERA)==android.content.pm.PackageManager.PERMISSION_GRANTED){request.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});return;}if(cameraRequest!=null)cameraRequest.deny();cameraRequest=request;requestPermissions(new String[]{android.Manifest.permission.CAMERA},44);});}
+ @Override public void onPermissionRequestCanceled(PermissionRequest request){if(cameraRequest==request)cameraRequest=null;}
  @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams p){
  if(chooser!=null)chooser.onReceiveValue(null);chooser=cb;
  try{startActivityForResult(p.createIntent(),41);}catch(Exception e){chooser=null;cb.onReceiveValue(null);}return true;
@@ -32,6 +35,7 @@ public final class SpiActivity extends Activity {
  }
  private void deliverJob(String id,String text,String error){if(web!=null)web.evaluateJavascript("window.dispatchEvent(new CustomEvent('spi-ocr-job',{detail:{id:"+JSONObject.quote(id)+",text:"+JSONObject.quote(text)+",error:"+JSONObject.quote(error)+"}}))",null);}
  private void deliver(String text,String error){if(web!=null)web.evaluateJavascript("window.dispatchEvent(new CustomEvent('spi-native-ocr',{detail:{text:"+JSONObject.quote(text)+",error:"+JSONObject.quote(error)+"}}))",null);}
+ @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] grants){super.onRequestPermissionsResult(request,permissions,grants);if(request==44&&cameraRequest!=null){PermissionRequest p=cameraRequest;cameraRequest=null;if(grants.length>0&&grants[0]==android.content.pm.PackageManager.PERMISSION_GRANTED)p.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});else p.deny();}}
  @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);
  if(request==41){if(chooser!=null){chooser.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result,data));chooser=null;}return;}
  if(request==43){if(result!=RESULT_OK||capture==null){clearCapture();deliver("","cancelled");return;}try{recognizer.process(InputImage.fromFilePath(this,Uri.fromFile(capture))).addOnSuccessListener(t->{clearCapture();deliver(t.getText(),"");}).addOnFailureListener(e->{clearCapture();deliver("",e.toString());});}catch(Exception e){clearCapture();deliver("",e.toString());}return;}
@@ -40,5 +44,5 @@ public final class SpiActivity extends Activity {
  try{recognizer.process(InputImage.fromFilePath(this,data.getData())).addOnSuccessListener(t->deliver(t.getText(),"")).addOnFailureListener(e->deliver("",e.toString()));}catch(Exception e){deliver("",e.toString());}
  }
  private void clearCapture(){if(capture!=null){capture.delete();capture=null;}}
- @Override protected void onDestroy(){if(chooser!=null)chooser.onReceiveValue(null);recognizer.close();if(web!=null){web.destroy();web=null;}super.onDestroy();}
+ @Override protected void onDestroy(){if(cameraRequest!=null){cameraRequest.deny();cameraRequest=null;}if(chooser!=null)chooser.onReceiveValue(null);recognizer.close();if(web!=null){web.destroy();web=null;}super.onDestroy();}
 }
