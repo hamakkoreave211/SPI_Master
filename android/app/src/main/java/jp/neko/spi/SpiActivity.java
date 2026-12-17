@@ -11,6 +11,7 @@ import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions;
 import org.json.JSONObject;
 public final class SpiActivity extends Activity {
  private WebView web;
+ private java.io.File capture;
  private ValueCallback<Uri[]> chooser;
  private final com.google.mlkit.vision.text.TextRecognizer recognizer=TextRecognition.getClient(new JapaneseTextRecognizerOptions.Builder().build());
  @Override public void onCreate(Bundle state){
@@ -26,15 +27,17 @@ public final class SpiActivity extends Activity {
  if(chooser!=null)chooser.onReceiveValue(null);chooser=cb;
  try{startActivityForResult(p.createIntent(),41);}catch(Exception e){chooser=null;cb.onReceiveValue(null);}return true;
  }});
- web.addJavascriptInterface(new Object(){@JavascriptInterface public void chooseOcrImage(){runOnUiThread(()->{try{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("image/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,42);}catch(Exception e){deliver("",e.toString());}});}},"SpiNative");
+ web.addJavascriptInterface(new Object(){@JavascriptInterface public void chooseOcrImage(){runOnUiThread(()->{try{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("image/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,42);}catch(Exception e){deliver("",e.toString());}});} @JavascriptInterface public void captureOcrImage(){runOnUiThread(()->{try{capture=java.io.File.createTempFile("spi-",".jpg",getCacheDir()); Uri uri=androidx.core.content.FileProvider.getUriForFile(SpiActivity.this,getPackageName()+".files",capture); Intent i=new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);i.putExtra(android.provider.MediaStore.EXTRA_OUTPUT,uri);i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION|Intent.FLAG_GRANT_READ_URI_PERMISSION);startActivityForResult(i,43);}catch(Exception e){clearCapture();deliver("",e.toString());}});}},"SpiNative");
  setContentView(web);web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
  }
  private void deliver(String text,String error){if(web!=null)web.evaluateJavascript("window.dispatchEvent(new CustomEvent('spi-native-ocr',{detail:{text:"+JSONObject.quote(text)+",error:"+JSONObject.quote(error)+"}}))",null);}
  @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);
  if(request==41){if(chooser!=null){chooser.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result,data));chooser=null;}return;}
+ if(request==43){if(result!=RESULT_OK||capture==null){clearCapture();deliver("","cancelled");return;}try{recognizer.process(InputImage.fromFilePath(this,Uri.fromFile(capture))).addOnSuccessListener(t->{clearCapture();deliver(t.getText(),"");}).addOnFailureListener(e->{clearCapture();deliver("",e.toString());});}catch(Exception e){clearCapture();deliver("",e.toString());}return;}
  if(request!=42)return;
  if(result!=RESULT_OK||data==null||data.getData()==null){deliver("","cancelled");return;}
  try{recognizer.process(InputImage.fromFilePath(this,data.getData())).addOnSuccessListener(t->deliver(t.getText(),"")).addOnFailureListener(e->deliver("",e.toString()));}catch(Exception e){deliver("",e.toString());}
  }
+ private void clearCapture(){if(capture!=null){capture.delete();capture=null;}}
  @Override protected void onDestroy(){if(chooser!=null)chooser.onReceiveValue(null);recognizer.close();if(web!=null){web.destroy();web=null;}super.onDestroy();}
 }
