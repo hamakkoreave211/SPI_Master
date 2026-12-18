@@ -1,9 +1,5 @@
-# SPI Master 1.0.4
+# SPI教材データ（公開・データ専用）
+このブランチはアプリのコードやバックアップではなく教材データのみです。catalog.json は全既公開項目を含む累積カタログです。変更時は revision を整数で1増やし、既存IDを維持してください。問題の意味を変える場合は新規IDを割り当てます。端末の答案・ロック・採点・メモは送信せず、既存項目は削除しません。公開されるため、参考書原画像・ページの丸写し・個人情報・秘密鍵・JSONバックアップは絶対に追加しないでください。参考書を参照した独自要約・オリジナル問題のみ登録し、出典・ページを明示します。
 
-Android: JDK 17, Gradle 8.9, SDK 35. Build with `gradle -p android :app:assembleRelease`.
-The app uses the single-file `index.html` as a bundled offline asset.
-- Non-verbal: handwritten answers and external grading.
-- Other chapters: choice questions, automatic grading and external feedback for ungraded questions.
-- Data: existing IndexedDB and JSON backups; native Android document picker and answer PNG sharing.
-- OCR and camera-based textbook registration removed. Textbook contents can be developed separately and added to the HTML source.
-- Signing keys are not part of this repository. Physical device testing is separate.
+形式: {"format":"spi-material-catalog-v1","revision":2,"items":[{"id":"spi-nonverbal-001","subject":"非言語能力問題","category":"割合","title":"割合の基礎","source":"独自練習","page":"","description":"独自の解説","question":"独自の問題文","answer":"模範解答","hint":"ヒント"}]}
+選択式: choiceQuestions は [{"prompt":"問題文","options":["A","B"],"correct":0,"explanation":"解説"}]。正解番号は0始まり、性格検査などはnull。非言語は手書き。対応科目はSPIとは、非言語能力問題、言語能力問題、オプション検査、性格検査。全体4MiB・5000項目以内。教材コードや画像は登録しません。
