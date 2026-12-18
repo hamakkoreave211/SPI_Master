@@ -374,7 +374,7 @@ body{background:#e9dfc7;color:#201910}.wrap{max-width:760px;padding:12px 12px 50
 >学習済み項目（②③完了）</span
 ></div
 ></div
-><section id="spiHomeTools" class="spi-tools"><label class="field">外部採点チャットURL<input id="spiAssessorUrl" type="url" placeholder="https://chatgpt.com/c/…"></label><a id="spiAssessorLink" class="btn" target="_self" rel="noopener noreferrer" hidden>採点係チャットを開く</a></section><div id="app"><p class="muted" role="status">学習データを読み込み中…</p></div
+><section id="spiHomeTools" class="spi-tools"><label class="field">外部採点チャットURL<input id="spiAssessorUrl" type="url" placeholder="https://chatgpt.com/c/…"></label><a id="spiAssessorLink" class="btn" target="_self" rel="noopener noreferrer" hidden>採点係チャットを開く</a><div class="row"><button id="spiMaterialRefresh" type="button" class="btn">教材更新</button><span id="spiMaterialStatus" class="muted" role="status">保存済み教材を利用できます</span></div></section><div id="app"><p class="muted" role="status">学習データを読み込み中…</p></div
 ><section class="editing" id="editor" hidden><h2 id="editorTitle">学習項目を追加・編集</h2
 ><form id="form"><div class="field-grid"><div class="field"><label
 >科目</label
@@ -473,7 +473,9 @@ body{background:#e9dfc7;color:#201910}.wrap{max-width:760px;padding:12px 12px 50
 ></form
 ></section
 ><p class="footer">学習記録は端末内に自動保存されます。</p></main
-><script id="exam-ledger-data" type="application/json">{"format":"ネコ飛鳥流SPIマスター","version":4,"updatedAt":"2026-12-15","subjects":{"SPIとは":{"color":"#30251b","pale":"#f8f1df","categories":{"学習項目（目次確認待ち）":[]}},"非言語能力問題":{"color":"#a90d20","pale":"#f8f1df","categories":{"学習項目（目次確認待ち）":[]}},"言語能力問題":{"color":"#173b75","pale":"#f8f1df","categories":{"学習項目（目次確認待ち）":[]}},"オプション検査":{"color":"#665018","pale":"#f8f1df","categories":{"学習項目（目次確認待ち）":[]}},"性格検査":{"color":"#30251b","pale":"#f8f1df","categories":{"学習項目（目次確認待ち）":[]}}},"books":[],"handover":"【SPIマスター P2】大学受験マスターP87を基盤に独立化。参考書：改訂新版 史上最強の転職者用SPIよく出る問題集。5章は暫定構成、詳細目次と問題は原本確認後に登録。手書き答案・図形・外部採点・OCR・画像解放・進捗・バックアップを継承。原画像は全登録・照合・保存確認後に解放。保存DBはSPI専用。正式ファイル名：index（SPIマスター）.html。\n【P5】P4のゴールドデザイン確定。トップは学習5章＋Chapter 6 引き継ぎメッセージ。管理欄はChapter 6末尾へ移設し、学習進捗の対象外。\n【P6】初回リファクタリング：大学受験専用の旧移行処理を除去、起動DOM参照を再利用、採点見本保存リンク修正。P5のデザイン・6章・保存キー維持。\n【P7】第2段階：未参照の旧原画像表示関数と旧引き継ぎ整形関数を撤去。採点見本・デザイン・6章・保存キー維持。\n【P8】第3段階：非表示ナビの生成省略、破棄直前DOM更新の撤去、進捗集計の配列生成削減。デザイン・保存キー維持。\n【P9】第4段階：初期JSON・5学習章＋引き継ぎ章・SPI専用保存キー・JavaScript構文を確認。P8のデザインと機能を維持。詳細目次・問題登録および実機速度測定は今後実施。\n【P10】トップに画像撮影・取り込み・OCR（折りたたみ式）と共通採点チャットURLを配置。第6章の管理欄と一括取り込み欄は非表示。既存保存キー・学習機能を維持。\n【P11】旧管理欄・HTML/JSON一括取り込み・手動保存・書き出し・復元・初期化の専用UIと処理を完全撤去。自動保存・画像OCR・画像由来の一括問題登録・採点URL・6章構成を維持。\n【P12】Chapter 6末尾にJSONバックアップ・復元のみ復活。復元前に形式検査と上書き確認を行い、保存成功後に画面更新。その他の旧管理機能は廃止のまま。\n【P13】バックアップ欄を見本に合わせ、黒茶色の見出し・金色文字・左右2列のボタンに変更。各ボタンの文言は1行固定。保存処理は維持。\n【P14】トップ画面の画像撮影・取り込み・OCR欄を常時展開し、折りたたみを廃止。採点URL・バックアップ・保存キーを維持。\n【P15】トップ画像欄の表示を明示。OCR解像度25000・50000px追加。原画像拡大なし、最大1200万画素・長辺16384px。バックアップ・採点URL・保存キー維持。\n【Android開発版 2026-12-17】ML Kit日本語OCR、バックグラウンド画像展開、文字行座標・処理時間取得、対応WebViewでのバイナリ転送（Base64互換）、接続元・メインフレーム限定通信、既存カメラ画面、採点PNG共有、Android標準JSON保存を実装。共有用一時画像は24時間経過後の起動・共有時に削除。既存JSON形式・保存キー・登録済みデータ維持。最新の実機動作・性能・正式署名は未検証。\n【Android OCR追加改修】通常は1200万画素・長辺16384px以内。最高精細モードは条件に合う縦長大画像を重複付き分割認識し、文字行座標で統合。分割失敗時は通常認識に戻す。実機精度・速度は未検証。"}</script><script>(function(){const p=window.SpiNativePort;if(p&&typeof p.postMessage==="function"){window.SpiNative=Object.freeze({saveBackup(data,name){p.postMessage(JSON.stringify({type:"saveBackup",data,name}))},shareAnswer(encoded){p.postMessage(JSON.stringify({type:"shareAnswer",encoded}))}})}})();</script><script id="exam-runtime">
+><script id="exam-ledger-data" type="application/json">{"format":"ネコ飛鳥流SPIマスター","version":4,"updatedAt":"2026-12-15","subjects":{"SPIとは":{"color":"#30251b","pale":"#f8f1df","categories":{"学習項目（目次確認待ち）":[]}},"非言語能力問題":{"color":"#a90d20","pale":"#f8f1df","categories":{"学習項目（目次確認待ち）":[]}},"言語能力問題":{"color":"#173b75","pale":"#f8f1df","categories":{"学習項目（目次確認待ち）":[]}},"オプション検査":{"color":"#665018","pale":"#f8f1df","categories":{"学習項目（目次確認待ち）":[]}},"性格検査":{"color":"#30251b","pale":"#f8f1df","categories":{"学習項目（目次確認待ち）":[]}}},"books":[],"handover":"【SPIマスター P2】大学受験マスターP87を基盤に独立化。参考書：改訂新版 史上最強の転職者用SPIよく出る問題集。5章は暫定構成、詳細目次と問題は原本確認後に登録。手書き答案・図形・外部採点・OCR・画像解放・進捗・バックアップを継承。原画像は全登録・照合・保存確認後に解放。保存DBはSPI専用。正式ファイル名：index（SPIマスター）.html。\n【P5】P4のゴールドデザイン確定。トップは学習5章＋Chapter 6 引き継ぎメッセージ。管理欄はChapter 6末尾へ移設し、学習進捗の対象外。\n【P6】初回リファクタリング：大学受験専用の旧移行処理を除去、起動DOM参照を再利用、採点見本保存リンク修正。P5のデザイン・6章・保存キー維持。\n【P7】第2段階：未参照の旧原画像表示関数と旧引き継ぎ整形関数を撤去。採点見本・デザイン・6章・保存キー維持。\n【P8】第3段階：非表示ナビの生成省略、破棄直前DOM更新の撤去、進捗集計の配列生成削減。デザイン・保存キー維持。\n【P9】第4段階：初期JSON・5学習章＋引き継ぎ章・SPI専用保存キー・JavaScript構文を確認。P8のデザインと機能を維持。詳細目次・問題登録および実機速度測定は今後実施。\n【P10】トップに画像撮影・取り込み・OCR（折りたたみ式）と共通採点チャットURLを配置。第6章の管理欄と一括取り込み欄は非表示。既存保存キー・学習機能を維持。\n【P11】旧管理欄・HTML/JSON一括取り込み・手動保存・書き出し・復元・初期化の専用UIと処理を完全撤去。自動保存・画像OCR・画像由来の一括問題登録・採点URL・6章構成を維持。\n【P12】Chapter 6末尾にJSONバックアップ・復元のみ復活。復元前に形式検査と上書き確認を行い、保存成功後に画面更新。その他の旧管理機能は廃止のまま。\n【P13】バックアップ欄を見本に合わせ、黒茶色の見出し・金色文字・左右2列のボタンに変更。各ボタンの文言は1行固定。保存処理は維持。\n【P14】トップ画面の画像撮影・取り込み・OCR欄を常時展開し、折りたたみを廃止。採点URL・バックアップ・保存キーを維持。\n【P15】トップ画像欄の表示を明示。OCR解像度25000・50000px追加。原画像拡大なし、最大1200万画素・長辺16384px。バックアップ・採点URL・保存キー維持。\n【Android開発版 2026-12-17】ML Kit日本語OCR、バックグラウンド画像展開、文字行座標・処理時間取得、対応WebViewでのバイナリ転送（Base64互換）、接続元・メインフレーム限定通信、既存カメラ画面、採点PNG共有、Android標準JSON保存を実装。共有用一時画像は24時間経過後の起動・共有時に削除。既存JSON形式・保存キー・登録済みデータ維持。最新の実機動作・性能・正式署名は未検証。\n【Android OCR追加改修】通常は1200万画素・長辺16384px以内。最高精細モードは条件に合う縦長大画像を重複付き分割認識し、文字行座標で統合。分割失敗時は通常認識に戻す。実機精度・速度は未検証。"}</script><script>(function(){const p=window.SpiNativePort;if(!p||typeof p.postMessage!=="function")return;
+let pending=null,seq=0;p.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.type!=="materialResult"||!pending||m.requestId!==pending.id)return;const q=pending;pending=null;clearTimeout(q.timer);if(m.error)q.reject(Error(m.error));else q.resolve(m.body);}catch(err){console.warn(err)}};
+window.SpiNative=Object.freeze({saveBackup(data,name){p.postMessage(JSON.stringify({type:"saveBackup",data,name}))},shareAnswer(encoded){p.postMessage(JSON.stringify({type:"shareAnswer",encoded}))},fetchMaterial(){if(pending)return Promise.reject(Error("更新中"));return new Promise((resolve,reject)=>{const id=++seq,timer=setTimeout(()=>{if(pending?.id===id){pending=null;reject(Error("教材更新タイムアウト"));}},22000);pending={id,timer,resolve,reject};try{p.postMessage(JSON.stringify({type:"fetchMaterial",requestId:id}));}catch(e){clearTimeout(timer);pending=null;reject(e);}});}})})();</script><script id="exam-runtime">
 (async()=>{
 
 const bootMain=document.querySelector("main.wrap");bootMain.inert=true;bootMain.setAttribute("aria-busy","true");
@@ -518,7 +520,7 @@ if(!Array.isArray(state.books))state.books=[];
 {const note='【2026-12-16 カメラ改修】全画面カメラ、黒帯なしのcover表示と同範囲撮影、対応端末のLEDライト切替。実機未検証。';if(!String(state.handover||'').includes(note))state.handover=(state.handover||'')+"\n\n"+note;}
 const order=Object.keys(SEED.subjects),handover='引き継ぎメッセージ';
 if(!state.handover.includes("【P15】"))state.handover+="\n"+"【P15】トップ画像欄の表示を明示。OCR解像度25000・50000px追加。原画像拡大なし、最大1200万画素・長辺16384px。バックアップ・採点URL・保存キー維持。";
-appendReleaseNote(state); function appendReleaseNote(v){const stage4Note="【第4段階】選択式の未回答数管理と教材重複照合を効率化。保存キー・既存答案・採点履歴・初期教材を維持。実機速度は未測定。";if(!v.handover.includes(stage4Note))v.handover+="\n"+stage4Note;const choiceNote="【回答方式分離】非言語能力問題は既存手書き答案・外部採点を維持。他章は選択式自動採点（正解なしの設問は外部採点・講評）。選択肢はchoiceQuestions配列、正解は0始まりの番号またはnull。既存保存キー維持。";const stage3Note='【回答操作・教材登録】A4回答モードの案内を統一。教材一括登録でもchoiceQuestionsを検証して保存する。';if(!v.handover.includes(stage3Note))v.handover+='\n'+stage3Note;if(!v.handover.includes(choiceNote))v.handover+="\n"+choiceNote;const note="【2026-12-18 正式版 1.0.3】参考書登録・教材画像撮影・OCR関連機能を廃止。既存図解・答案・手動採点・学習履歴・JSONバックアップと復元・保存DBを維持。Android標準の保存・共有と採点チャット起動の接続を修正。実機の操作確認は別途必要。";if(!v.handover.includes(note))v.handover+='\n'+note;const finalNote='【2026-12-18 正式版 1.0.4】回答方式分離・選択式自動採点・外部講評・問題データ検証を統合。選択問題編集欄、採点チャット起動、履歴の問題内容保持を修正。従来の保存キー・学習履歴・答案を維持。端末実機確認は別途必要。';if(!v.handover.includes(finalNote))v.handover+='\n'+finalNote;} let active="home",opened=null,selected=null,editingId=null;
+appendReleaseNote(state); function appendReleaseNote(v){const stage4Note="【第4段階】選択式の未回答数管理と教材重複照合を効率化。保存キー・既存答案・採点履歴・初期教材を維持。実機速度は未測定。";if(!v.handover.includes(stage4Note))v.handover+="\n"+stage4Note;const choiceNote="【回答方式分離】非言語能力問題は既存手書き答案・外部採点を維持。他章は選択式自動採点（正解なしの設問は外部採点・講評）。選択肢はchoiceQuestions配列、正解は0始まりの番号またはnull。既存保存キー維持。";const stage3Note='【回答操作・教材登録】A4回答モードの案内を統一。教材一括登録でもchoiceQuestionsを検証して保存する。';if(!v.handover.includes(stage3Note))v.handover+='\n'+stage3Note;if(!v.handover.includes(choiceNote))v.handover+="\n"+choiceNote;const note="【2026-12-18 正式版 1.0.3】参考書登録・教材画像撮影・OCR関連機能を廃止。既存図解・答案・手動採点・学習履歴・JSONバックアップと復元・保存DBを維持。Android標準の保存・共有と採点チャット起動の接続を修正。実機の操作確認は別途必要。";if(!v.handover.includes(note))v.handover+='\n'+note;const finalNote='【2026-12-18 正式版 1.0.4】回答方式分離・選択式自動採点・外部講評・問題データ検証を統合。選択問題編集欄、採点チャット起動、履歴の問題内容保持を修正。従来の保存キー・学習履歴・答案を維持。端末実機確認は別途必要。';if(!v.handover.includes(finalNote))v.handover+='\n'+finalNote;const syncNote="【2026-12-18 正式版1.0.5】教材データをGitHubのspi-materialsブランチから起動後に自動確認し、トップ画面で原子的に反映。教材更新だけならAPK再インストール不要。既存答案・メモ・採点履歴・保存キーを維持。原画像や個人データは公開しない。";if(!v.handover.includes(syncNote))v.handover+='\n'+syncNote;} let active="home",opened=null,selected=null,editingId=null;
 let canvas=null,ctx=null,strokes=[],drawing=false,strokecurrent=null,locked=false,grade=null;
 
 const $=id=>document.getElementById(id),el=(tag,cls,text)=>{let x=document.createElement(tag);
@@ -631,7 +633,7 @@ const app=$('app');
 $('spiHomeTools').hidden=active!=='home';const au=$('spiAssessorUrl');au.value=state.assessorUrl||'';const al=$('spiAssessorLink');const sync=()=>{let u=au.value.trim();let ok=/^https:\/\/chatgpt\.com\/c\/[a-zA-Z0-9-]+(?:[/?#].*)?$/.test(u);al.hidden=!ok;if(ok)al.href=u;else al.removeAttribute('href');};au.oninput=sync;au.onchange=()=>{state.assessorUrl=au.value.trim();save();sync()};sync();
  app.replaceChildren();
 
- if(active==='home'){const p=overall,c=el('section','spi-progress'),r=el('div','spi-progress-row');r.append(el('strong','','総合学習進捗率'),el('b','',p.pct.toFixed(1)+'%'));const t=el('div','spi-track'),f=el('span');f.style.width=p.pct+'%';t.append(f);c.append(r,t);app.append(c);[...order,handover].forEach((name,i)=>{const b=el('button','spi-chapter');b.append(el('small','','Chapter '+(i+1)),el('strong','',name),el('span','spi-arrow','›'));b.onclick=()=>{active=name;opened=null;selected=null;render();app.scrollIntoView({block:'start'})};app.append(b)});return;}
+ if(active==='home'){const p=overall,c=el('section','spi-progress'),r=el('div','spi-progress-row');r.append(el('strong','','総合学習進捗率'),el('b','',p.pct.toFixed(1)+'%'));const t=el('div','spi-track'),f=el('span');f.style.width=p.pct+'%';t.append(f);c.append(r,t);app.append(c);[...order,handover].forEach((name,i)=>{const b=el('button','spi-chapter');b.append(el('small','','Chapter '+(i+1)),el('strong','',name),el('span','spi-arrow','›'));b.onclick=()=>{active=name;opened=null;selected=null;render();app.scrollIntoView({block:'start'})};app.append(b)});if(pendingCatalog)queueMicrotask(applyPendingMaterial);return;}
  const back=el('button','spi-back','‹ トップへ戻る（6章一覧）');back.type='button';back.onclick=()=>{active='home';opened=null;selected=null;render();window.scrollTo({top:0,behavior:'instant'})};app.append(back);
  if(active===handover){renderHandover(app);
 return}
@@ -2265,7 +2267,113 @@ function prepareBulk(raw, current){
 }
 
 
+// Remote content is data only: it cannot replace UI code or local study records.
+const MATERIAL_URL='https://raw.githubusercontent.com/hamakkoreave211/SPI_Master/spi-materials/catalog.json';
+const MATERIAL_FIELDS=new Set(['title','level','source','sourceType','classification','page','description','provenance','question','answer','explanation','hint','quiz','quizAnswer','demoType','exercisePage','exerciseQuestion','chapterOrder','chapterId','graphSpec']);
+const materialRevision=v=>Number.isSafeInteger(v.materialRevision)&&v.materialRevision>=0?v.materialRevision:0;
+function prepareMaterialCatalog(catalog,current){
+ if(!catalog||catalog.format!=='spi-material-catalog-v1'||!Number.isSafeInteger(catalog.revision)||catalog.revision<1||!Array.isArray(catalog.items)||catalog.items.length>5000)throw Error('教材データの形式が不正です。');
+ if(catalog.revision<=materialRevision(current))return null;
+ const reserved=new Set(['__proto__','constructor','prototype']),seen=new Set(),entries=[];
+ for(const row of catalog.items){
+  if(!row||typeof row!=='object'||Array.isArray(row)||!order.includes(row.subject)||typeof row.category!=='string'||!row.category.trim()||row.category.length>160||reserved.has(row.category)||typeof row.id!=='string'||!/^[A-Za-z0-9_-]{1,120}$/.test(row.id)||reserved.has(row.id)||seen.has(row.id)||typeof row.title!=='string'||!row.title.trim())throw Error('教材の科目・分類・ID・タイトルを確認してください。');
+  seen.add(row.id);
+  const fields={};
+  for(const [k,v] of Object.entries(row)){
+   if(['id','subject','category'].includes(k))continue;
+   if(k==='choiceQuestions'){
+    if(!Array.isArray(v))throw Error('選択問題は配列で指定してください。');
+    fields[k]=parseSpiChoices(v).map(q=>({prompt:q.prompt,options:[...q.options],correct:q.correct,...(typeof q.explanation==='string'?{explanation:q.explanation}:{})}));
+   }else{
+    if(!MATERIAL_FIELDS.has(k)||typeof v!=='string'||v.length>60000)throw Error('教材の未対応項目：'+k);
+    fields[k]=v;
+   }
+  }
+  if(fields.graphSpec)parseMakerGraph(fields.graphSpec);
+  entries.push({subject:row.subject,category:row.category,id:row.id,fields});
+ }
+ // Copy containers only; untouched answers, notes, and image records are not reprocessed.
+ const next={...current,subjects:{...current.subjects},materialRevision:catalog.revision},byId=new Map(),byTitle=new Map(),copied=new Set();
+ for(const subject of order)for(const [category,items] of Object.entries(current.subjects[subject].categories))for(let i=0;i<items.length;i++){
+  const item=items[i];if(byId.has(item.id))throw Error('既存教材のIDが重複しています。');byId.set(item.id,{subject,category,i,item});
+  if(item.exerciseRecord?.id&&!byId.has(item.exerciseRecord.id))byId.set(item.exerciseRecord.id,{subject,category,i,item,child:true});
+  const k=subject+'\u0000'+normalizedText(item.title);if(!byTitle.has(k))byTitle.set(k,[]);byTitle.get(k).push(item);
+ }
+ function target(subject,cat){
+  if(!copied.has(subject)){next.subjects[subject]={...current.subjects[subject],categories:{...current.subjects[subject].categories}};copied.add(subject);}
+  const c=next.subjects[subject].categories;if(!Object.hasOwn(c,cat))c[cat]=[];else if(c[cat]===current.subjects[subject].categories[cat])c[cat]=c[cat].slice();
+  return c[cat];
+ }
+ let added=0,updated=0,duplicates=0;
+ for(const {subject,category,id,fields} of entries){
+  const old=byId.get(id);
+  if(old){
+   if(old.subject!==subject||old.child)throw Error('教材IDが別の項目と重複しています：'+id);
+   const item={...old.item,...fields};
+   if(fields.choiceQuestions&&old.item.choiceQuestions&&old.item.choiceHistory?.length&&JSON.stringify(fields.choiceQuestions)!==JSON.stringify(old.item.choiceQuestions)){
+    item.choiceHistory=old.item.choiceHistory.map(e=>e.questions?e:{...e,questions:cloneExamData(old.item.choiceQuestions)});
+   }
+   // Keep the local placement and ID, even if a later catalog uses a changed category.
+   target(subject,old.category)[old.i]=item;byId.set(id,{...old,item});updated++;
+   const k=subject+'\u0000'+normalizedText(item.title);if(!byTitle.has(k))byTitle.set(k,[]);byTitle.get(k).push(item);
+   continue;
+  }
+  const k=subject+'\u0000'+normalizedText(fields.title);
+  if((byTitle.get(k)||[]).some(item=>duplicateMaterial(item,fields,subject))){duplicates++;continue;}
+  const item={id,sourceType:'参考書',demoType:'none',...fields,mastery:'未学習',practiceDone:false,quizDone:false,note:'',image:'',answerHistory:[],answerLocked:false,judgment:null};
+  const list=target(subject,category);byId.set(id,{subject,category,i:list.length,item});list.push(item);if(!byTitle.has(k))byTitle.set(k,[]);byTitle.get(k).push(item);added++;
+ }
+ return {next,added,updated,duplicates};
+}
+let materialBusy=false,materialApplying=false,pendingCatalog=null;
+function materialStatus(message){
+ const n=$('spiMaterialStatus');if(n)n.textContent=message;
+ const b=$('spiMaterialRefresh');if(b)b.disabled=materialBusy||materialApplying;
+}
+async function fetchMaterialCatalog(){
+ if(window.SpiNative?.fetchMaterial)return window.SpiNative.fetchMaterial();
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ try{
+  const r=await fetch(MATERIAL_URL,{cache:'no-store',credentials:'omit',redirect:'error',signal:controller.signal});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const max=4*1024*1024,reader=r.body?.getReader();if(!reader)throw Error('教材を読み込めません。');
+  let count=0;const decoder=new TextDecoder('utf-8',{fatal:true}),parts=[];
+  while(true){const {done,value}=await reader.read();if(done)break;count+=value.length;if(count>max){await reader.cancel();throw Error('教材データが大きすぎます。');}parts.push(decoder.decode(value,{stream:true}));}
+  parts.push(decoder.decode());return parts.join('');
+ }finally{clearTimeout(timer);}
+}
+async function applyPendingMaterial(){
+ if(!pendingCatalog||materialApplying||active!=='home'||!$('editor').hidden)return;
+ materialApplying=true;materialStatus('教材を保存中…');
+ // Prevent user edits only during the atomic local save, never during network fetch.
+ bootMain.inert=true;
+ const catalog=pendingCatalog;pendingCatalog=null;
+ try{
+  const result=prepareMaterialCatalog(catalog,state);
+  if(!result){materialStatus('教材は最新版です（更新 '+materialRevision(state)+'）');return;}
+  await persist(result.next);state=result.next;render();
+  materialStatus('教材更新 '+materialRevision(state)+'：新規 '+result.added+'件・更新 '+result.updated+'件'+(result.duplicates?'・重複 '+result.duplicates+'件':''));
+ }catch(e){console.warn(e);materialStatus('教材更新できませんでした。既存教材は維持されています。');}
+ finally{materialApplying=false;bootMain.inert=false;const b=$('spiMaterialRefresh');if(b)b.disabled=materialBusy;}
+}
+async function refreshMaterial(){
+ if(materialBusy||materialApplying)return;
+ materialBusy=true;materialStatus('教材の更新を確認中…');
+ try{
+  const raw=await fetchMaterialCatalog();
+  if(typeof raw!=='string'||raw.length>4*1024*1024)throw Error('教材データが大きすぎます。');
+  const catalog=JSON.parse(raw);
+  if(!catalog||catalog.format!=='spi-material-catalog-v1'||!Number.isSafeInteger(catalog.revision)||catalog.revision<1||!Array.isArray(catalog.items))throw Error('教材形式が不正です。');
+  if(catalog.revision<=materialRevision(state)){materialStatus('教材は最新版です（更新 '+materialRevision(state)+'）');return;}
+  pendingCatalog=catalog;
+  if(active==='home'&&$('editor').hidden)await applyPendingMaterial();else materialStatus('新しい教材があります。トップに戻ると反映します。');
+ }catch(e){console.warn(e);materialStatus('オフライン・更新確認失敗（保存済み教材を利用できます）');}
+ finally{materialBusy=false;const b=$('spiMaterialRefresh');if(b)b.disabled=materialApplying;}
+}
+
 render();
+ $('spiMaterialRefresh').onclick=refreshMaterial;
+ setTimeout(refreshMaterial,500);
  bootMain.removeAttribute("inert");bootMain.setAttribute("aria-busy","false");
 window.examBootReady=true;window.dispatchEvent(new Event('exam-ready'));
 
