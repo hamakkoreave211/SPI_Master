@@ -1,9 +1,9 @@
-SPI Master
+# SPI Master 1.0.4
 
-
-## Android development
-- Build: `gradle -p android :app:assembleDebug` (JDK 17, SDK 35).
-- OCR: bundled Japanese ML Kit; background bitmap decode; line coordinates and elapsed time; origin-scoped binary transport with string fallback.
-- Data: existing SPI JSON and IndexedDB schema; Android document picker for backup, existing validated restore flow.
-- Sharing: PNG via Android share sheet; temporary answer files pruned after 24 hours on launch/share.
-- Status: development APK only; device tests, performance measurements and release signing remain outstanding.
+Android: JDK 17, Gradle 8.9, SDK 35. Build with `gradle -p android :app:assembleRelease`.
+The app uses the single-file `index.html` as a bundled offline asset.
+- Non-verbal: handwritten answers and external grading.
+- Other chapters: choice questions, automatic grading and external feedback for ungraded questions.
+- Data: existing IndexedDB and JSON backups; native Android document picker and answer PNG sharing.
+- OCR and camera-based textbook registration removed. Textbook contents can be developed separately and added to the HTML source.
+- Signing keys are not part of this repository. Physical device testing is separate.

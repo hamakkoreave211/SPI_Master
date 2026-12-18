@@ -357,7 +357,7 @@ body{background:#e9dfc7;color:#201910}.wrap{max-width:760px;padding:12px 12px 50
 
 #makerPreview{display:block;max-width:100%!important;width:auto!important;height:auto!important;max-height:65vh!important;object-fit:contain;margin:8px auto} #makerPreview[hidden]{display:none!important}.maker-image-thumb{max-width:100%;object-fit:contain}
 #makerCameraPanel:not([hidden]){position:fixed!important;inset:0!important;z-index:2147483640;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff;display:flex;flex-direction:column;overflow:hidden;height:100dvh;width:100%;box-sizing:border-box} #makerCameraPanel .maker-camera-view{flex:1;min-height:0;border-radius:0;width:100%;overflow:hidden;background:#222} #makerCameraPanel #makerVideo{width:100%;height:100%;max-height:none;object-fit:cover} #makerCameraPanel .maker-camera-actions{grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 8px max(8px,env(safe-area-inset-bottom));gap:6px} #makerCameraCount{margin:5px 0}
-.maker-extra{margin:10px 0;border:1px solid var(--line);border-radius:9px;padding:10px}.maker-extra summary{cursor:pointer;font-weight:700}.maker-extra[open] summary{margin-bottom:10px}</style>
+.maker-extra{margin:10px 0;border:1px solid var(--line);border-radius:9px;padding:10px}.maker-extra summary{cursor:pointer;font-weight:700}.maker-extra[open] summary{margin-bottom:10px}.spi-choice-group{border:1px solid #d4d9df;border-radius:10px;margin:12px 0;padding:10px}.spi-choice-option{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #eee}.spi-choice-option p{margin:0}.spi-choice-option input{flex:none;width:20px;height:20px}</style>
 <style>.sv{background:#fffaf4;color:#30251b;padding:12px;border-radius:14px;margin:12px 0}.sv details{background:white;border:1px solid #d9c8b8;border-radius:10px;overflow:hidden;margin:10px 0}.sv summary{background:#795238;color:white;padding:14px;font-weight:bold}.sv-body{padding:10px;display:grid;gap:10px}.sv-block{border-left:5px solid var(--tone);background:var(--pale);padding:10px;border-radius:8px}.sv-block h4{margin:0 0 8px;color:var(--tone)}.sv-block p{font-size:.88rem;margin:8px 0 0;line-height:1.6}.sv-flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.sv-node{flex:1 1 85px;background:white;border:1px solid var(--tone);border-radius:7px;padding:9px 5px;text-align:center;font-weight:bold}.sv svg{width:100%;height:auto;display:block}.sv-format{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.sv-format article{background:white;border:1px solid #cdb9a7;border-radius:9px;padding:10px}.sv-format strong{display:block;color:#795238}.sv-format span{display:block;padding:5px 0;border-bottom:1px solid #eee}.sv-rank{display:flex;align-items:end;gap:4px;height:110px}.sv-rank span{flex:1;text-align:center;border-radius:4px 4px 0 0;font-weight:bold;padding-top:4px}</style><style>.sv-format{grid-template-columns:1fr}.sv-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.sv-metric{background:#f7f3ee;border-radius:8px;padding:10px 8px}.sv-metric small{display:block;color:#66584c;font-size:.78rem;margin-bottom:5px}.sv-metric b{display:block;font-size:1.2rem;line-height:1.35;color:#245b99;overflow-wrap:anywhere}.sv-metric b.sv-yes{color:#24744d}.sv-metric b.sv-no{color:#b8322d}</style><style>.sv-format article>strong,.sv-format article>span{text-align:center}.sv-metric{display:grid;grid-template-rows:1fr 1fr;align-items:center;justify-items:center;text-align:center;min-height:88px}.sv-metric small,.sv-metric b{width:100%;margin:0;text-align:center;align-self:center}.sv-metric.sv-numeric b{text-align:center;font-variant-numeric:tabular-nums}.sv-node{display:flex;align-items:center;justify-content:center;text-align:center}.sv-rank span{display:flex;align-items:center;justify-content:center;padding:0 5px}</style><style>.sv-metric{container-type:inline-size;min-width:0}.sv-metric small,.sv-metric b{white-space:nowrap;overflow-wrap:normal;text-align:center}.sv-metric small{font-size:clamp(9px,9cqi,13px)}.sv-metric b{font-size:clamp(10px,13cqi,20px)}.sv-format article>strong,.sv-format article>span{white-space:nowrap;text-align:center}.sv-format article{container-type:inline-size;min-width:0}.sv-format article>span{font-size:clamp(9px,4.2cqi,14px)}.sv-format article>strong{font-size:clamp(12px,6cqi,18px)}</style><style>.sv-metric b{min-width:0;max-width:100%;width:100%;white-space:nowrap;font-size:min(20px,calc(92cqi / var(--value-length,8)));letter-spacing:0;line-height:1.4;text-align:center}.sv-metric small{min-width:0;white-space:nowrap;font-size:min(13px,10cqi)}</style><style>.sv,.sv details,.sv-body,.sv-block,.sv-flow,.sv-format,.sv-metrics{min-width:0;max-width:100%;box-sizing:border-box}.sv details,.sv-block,.sv-format article,.sv-node{container-type:inline-size}.sv .sv-fit{white-space:nowrap;overflow-wrap:normal;word-break:normal;text-align:center;font-size:min(var(--sv-max,16px),calc(94cqi / var(--sv-fit,8)));line-height:1.45;min-width:0;max-width:100%;box-sizing:border-box}.sv .sv-node{flex:1 1 100px;container-type:normal;--sv-max:15px;font-size:15px;white-space:normal;overflow-wrap:anywhere;word-break:normal}.sv-flow{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch}.sv-flow>span:not(.sv-node){text-align:center}.sv .sv-node.sv-fit{white-space:nowrap;font-size:min(15px,calc(88cqi / var(--sv-fit,8)))}.sv .sv-metric b.sv-fit{--sv-max:20px}.sv .sv-metric small.sv-fit{--sv-max:13px}.sv .sv-format article>span.sv-fit{--sv-max:14px}.sv .sv-block p,.sv>p{white-space:normal;overflow-wrap:anywhere;word-break:normal;line-break:strict}.sv .sv-rank span{font-size:12px;min-width:0}.sv svg{max-width:100%;height:auto}@media(max-width:260px){.sv,.sv-body,.sv-block{padding:5px}.sv-metrics{grid-template-columns:minmax(0,1fr)}.sv-metric{min-height:65px}}</style><style>.sv-intro details,.intro-rating,.intro-flow{container-type:inline-size;min-width:0}.sv-intro .intro-fit{display:block;text-align:center;white-space:nowrap;font-size:min(16px,calc(88cqi / var(--sv-fit,8)));line-height:1.5}.intro-ratings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.intro-rating{background:#f3e5d7;border-radius:8px;padding:8px 3px;text-align:center;display:grid;align-content:center;gap:5px}.intro-rating small.intro-fit{font-size:min(12px,calc(94cqi / var(--sv-fit,8)))}.intro-stars{white-space:nowrap;font-size:min(18px,17cqi);text-align:center}.intro-flow{display:grid;gap:5px;margin-top:12px}.intro-node{background:#e3efff;border:1px solid #91bdf0;border-radius:8px;padding:8px;color:#244d80}.intro-arrow{text-align:center;color:#795238}.sv-intro p{overflow-wrap:anywhere;line-break:strict}@media(max-width:260px){.intro-ratings{grid-template-columns:1fr}}</style><style>.intro-stars{display:grid;gap:0;font-size:min(20px,28cqi);line-height:1.15}.intro-star-row{display:flex;justify-content:center;align-items:center;gap:0;white-space:nowrap}.intro-star-row span{display:block;flex:0 0 1em;text-align:center}.sv-intro .intro-fit{white-space:nowrap;overflow-wrap:normal;word-break:normal;max-width:100%;box-sizing:border-box;font-size:min(16px,calc(82cqi / var(--sv-fit,8)))}.sv-intro .intro-rating small.intro-fit{font-size:min(12px,calc(90cqi / var(--sv-fit,8)))}.sv-intro .intro-node{padding-inline:3px}.sv-intro h3{white-space:nowrap;font-size:min(18px,5vw)}</style><style>.sv-intro details>summary.intro-fit{display:block;list-style:none;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding-inline:4px;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;text-align:center;font-size:min(16px,calc(85cqi / var(--sv-fit,8)));line-height:1.5}.sv-intro details>summary.intro-fit::-webkit-details-marker{display:none}</style><style>.intro-personality-grid,.intro-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.intro-personality-grid .intro-rating b{font-size:min(20px,20cqi)}.intro-personality-chart{display:grid;gap:8px;margin-top:12px}.intro-personality-row{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:4px;text-align:center}.intro-personality-row small{font-size:11px;white-space:nowrap}.intro-personality-track{min-width:0;background:#f3e5d7;border-radius:5px;container-type:inline-size}.intro-personality-track span{display:block;text-align:center;color:white;white-space:nowrap;font-size:min(12px,8cqi);padding:5px 0;border-radius:5px}.intro-choice-grid b{font-size:22px;color:#b8322d}</style></head
 ><body
 ><main class="wrap" aria-busy="true" inert><header class="hero"><div class="eyebrow">NEKO ASUKA · SPI MASTER</div><div class="spi-sub">転職者用</div><div class="spi-logo">SPI</div><h1>ネコ飛鳥流SPIマスター</h1></header><div class="stats" hidden><div class="stat"><b
@@ -452,6 +452,9 @@ body{background:#e9dfc7;color:#201910}.wrap{max-width:760px;padding:12px 12px 50
 >② 実戦型ミニ演習の問題文</label
 ><textarea name="question"></textarea
 ></div
+><div class="field" id="spiChoiceField"><label for="spiChoiceQuestions">選択式演習（JSON）</label>
+<textarea id="spiChoiceQuestions" name="choiceQuestions" placeholder='[{"prompt":"問題文","options":["選択肢A","選択肢B"],"correct":0,"explanation":"解説"}]'></textarea>
+<small class="muted">正解番号は0から。正解のない設問は null。</small></div
 ><div class="field"><label
 >② 模範解答（解答確定後に表示）</label
 ><textarea name="answer"></textarea
@@ -515,7 +518,7 @@ if(!Array.isArray(state.books))state.books=[];
 {const note='【2026-12-16 カメラ改修】全画面カメラ、黒帯なしのcover表示と同範囲撮影、対応端末のLEDライト切替。実機未検証。';if(!String(state.handover||'').includes(note))state.handover=(state.handover||'')+"\n\n"+note;}
 const order=Object.keys(SEED.subjects),handover='引き継ぎメッセージ';
 if(!state.handover.includes("【P15】"))state.handover+="\n"+"【P15】トップ画像欄の表示を明示。OCR解像度25000・50000px追加。原画像拡大なし、最大1200万画素・長辺16384px。バックアップ・採点URL・保存キー維持。";
-appendReleaseNote(state); function appendReleaseNote(v){const note="【2026-12-18 正式版 1.0.3】参考書登録・教材画像撮影・OCR関連機能を廃止。既存図解・答案・手動採点・学習履歴・JSONバックアップと復元・保存DBを維持。Android標準の保存・共有と採点チャット起動の接続を修正。実機の操作確認は別途必要。";if(!v.handover.includes(note))v.handover+='\n'+note;} let active="home",opened=null,selected=null,editingId=null;
+appendReleaseNote(state); function appendReleaseNote(v){const stage4Note="【第4段階】選択式の未回答数管理と教材重複照合を効率化。保存キー・既存答案・採点履歴・初期教材を維持。実機速度は未測定。";if(!v.handover.includes(stage4Note))v.handover+="\n"+stage4Note;const choiceNote="【回答方式分離】非言語能力問題は既存手書き答案・外部採点を維持。他章は選択式自動採点（正解なしの設問は外部採点・講評）。選択肢はchoiceQuestions配列、正解は0始まりの番号またはnull。既存保存キー維持。";const stage3Note='【回答操作・教材登録】A4回答モードの案内を統一。教材一括登録でもchoiceQuestionsを検証して保存する。';if(!v.handover.includes(stage3Note))v.handover+='\n'+stage3Note;if(!v.handover.includes(choiceNote))v.handover+="\n"+choiceNote;const note="【2026-12-18 正式版 1.0.3】参考書登録・教材画像撮影・OCR関連機能を廃止。既存図解・答案・手動採点・学習履歴・JSONバックアップと復元・保存DBを維持。Android標準の保存・共有と採点チャット起動の接続を修正。実機の操作確認は別途必要。";if(!v.handover.includes(note))v.handover+='\n'+note;const finalNote='【2026-12-18 正式版 1.0.4】回答方式分離・選択式自動採点・外部講評・問題データ検証を統合。選択問題編集欄、採点チャット起動、履歴の問題内容保持を修正。従来の保存キー・学習履歴・答案を維持。端末実機確認は別途必要。';if(!v.handover.includes(finalNote))v.handover+='\n'+finalNote;} let active="home",opened=null,selected=null,editingId=null;
 let canvas=null,ctx=null,strokes=[],drawing=false,strokecurrent=null,locked=false,grade=null;
 
 const $=id=>document.getElementById(id),el=(tag,cls,text)=>{let x=document.createElement(tag);
@@ -638,7 +641,7 @@ container.style.setProperty('--sc',info.color);
 container.style.setProperty('--pale',info.pale);
 
  const hero=el('section','apphero');
-hero.append(el('h2','',active),el('p','','章別学習台帳｜カテゴリ・理解度・実戦型手書き演習を一括管理'));
+hero.append(el('h2','',active),el('p','','章別学習台帳｜カテゴリ・理解度・実戦型演習を一括管理'));
 container.append(hero);
 if(active==='SPIとは')container.append(renderSpiVisual());else if([1,2,4].includes(order.indexOf(active)))container.append(renderSpiIntro(order.indexOf(active)+1));
 
@@ -913,7 +916,7 @@ function imageKeys(v){return String(v||'').split(/[\n,，、;；]+/).map(x=>x.tr
 function duplicateMaterial(a,b,sub){
  if(!a||!b)return false;
 
- const ids=imageKeys(a.sourceImageIds).filter(x=>imageKeys(b.sourceImageIds).includes(x));
+ const bIds=new Set(imageKeys(b.sourceImageIds));const ids=imageKeys(a.sourceImageIds).some(x=>bIds.has(x));
 
  const titleMatch=normalizedText(a.title)===normalizedText(b.title);
 
@@ -921,12 +924,12 @@ function duplicateMaterial(a,b,sub){
 
  const pageMatch=normalizedText(a.page)===normalizedText(b.page);
 
- const bodyMatch=normalizedText(a.description||a.question)===normalizedText(b.description||b.question);
+ const body=normalizedText(a.description||a.question),bodyMatch=body===normalizedText(b.description||b.question);
 
- const meaningfulBody=normalizedText(a.description||a.question).length>20;
+ const meaningfulBody=body.length>20;
 
  // 同じ画像の別単元まで除外しないため、画像IDだけではなく見出しまたは本文の一致も確認する。
- if(ids.length&&(titleMatch||meaningfulBody&&bodyMatch))return true;
+ if(ids&&(titleMatch||meaningfulBody&&bodyMatch))return true;
 
  if(titleMatch&&srcMatch&&pageMatch&&normalizedText(a.source).length>0)return true;
 
@@ -1002,7 +1005,38 @@ const paperH=oldPaper?(item.paperHeight||5546):Math.min(24000,Math.max(5546,Math
 function drawPrintedQuestions(c, paperWidth=3920){if(graph)drawMakerGraph(c,graph,450,100,paperWidth-900,1250);if(!rows.length)return;c.save();c.fillStyle='#202020';c.font='100px sans-serif';c.textBaseline='top';const left=100,right=paperWidth-45,lh=132;const layouts=rows.map(r=>{const lines=mathCanvasLines(c,r.t,right-left-(r.sub?420:0));return {...r,lines,h:lines.reduce((n,l)=>n+l.h,0)+65};});const used=layouts.reduce((n,r)=>n+r.h,0);const total=layouts.reduce((n,r)=>n+(r.group?0:r.weight),0)||1;const spare=Math.max(0,paperH-180-used-graphH);let y=90+graphH;for(const r of layouts){drawMathLines(r.lines,left,y);if(r.sub&&r.lines.length){const first=r.lines[0];const end=left+first.w+35;const mid=y+first.h/2;c.beginPath();c.setLineDash([75,24,12,24]);c.strokeStyle='#303030';c.lineWidth=14;c.moveTo(end,mid);c.lineTo(right,mid);c.stroke();c.setLineDash([]);}y+=r.h+(r.group?0:spare*r.weight/total);}c.restore();}
 return {qtext,placeholder,common,paperH,drawPrintedQuestions};
 }
+function parseSpiChoices(raw){
+ if(!raw)return [];
+ const rows=typeof raw==='string'?JSON.parse(raw):raw;
+ if(!Array.isArray(rows)||rows.length>100)throw Error('選択問題は配列で登録してください。');
+ for(const q of rows){if(!q||typeof q.prompt!=='string'||!q.prompt.trim()||!Array.isArray(q.options)||q.options.length<2||q.options.length>20||!q.options.every(x=>typeof x==='string'&&x.trim())||new Set(q.options).size!==q.options.length||!(q.correct===null||Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.options.length))throw Error('問題文・選択肢・正解番号を確認してください。');}
+ return rows;
+}
+function renderSpiExternal(parent,item,qs,entry){
+ const b=el('div','step');b.append(el('h4','','外部チャットくんによる採点・講評'));
+ const prompt=el('textarea');prompt.readOnly=true;prompt.value=['【SPIマスター／外部評価依頼】','出典：'+(item.source||'')+' '+(item.page||''),'学習項目：'+item.title,'正解が存在しない設問について回答傾向・一貫性を講評してください。正誤や合否を捏造せず、性格や適性を断定しないでください。',...qs.flatMap((q,i)=>q.correct===null?[`${i+1}. ${q.prompt}\n選択肢：${q.options.join(' / ')}\n回答：${q.options[entry.picks[i]]??'未回答'}`]:[])].join('\n');
+ const copy=el('button','btn primary','採点依頼文をコピー'),status=el('p','muted','');copy.onclick=async()=>{try{await navigator.clipboard.writeText(prompt.value);status.textContent='コピーしました。採点係チャットに貼り付けてください。';}catch(e){prompt.focus();prompt.select();status.textContent='自動コピーできません。選択した依頼文を手動でコピーしてください。';}};
+ const url=el('input');url.type='url';url.value=state.assessorUrl||'';url.placeholder='採点係チャットのURL';const open=el('a','btn','採点係チャットを開く');open.target=window.SpiNative?'_self':'_blank';open.rel='noopener noreferrer';const sync=()=>{const u=url.value.trim();if(/^https:\/\/chatgpt\.com\/(?:c\/[^/?#]+|g\/[^/?#]+\/c\/[^/?#]+)(?:[/?#]|$)/i.test(u))open.href=u;else open.removeAttribute('href');};url.onchange=()=>{sync();if(open.hasAttribute('href')){state.assessorUrl=url.value.trim();save();}};sync();
+ const comment=el('textarea');comment.placeholder='外部チャットくんの講評を貼り付け';comment.value=entry.externalComment||'';const record=el('button','btn','講評を保存');record.onclick=async()=>{if(!comment.value.trim())return;const r=find(item.id);const e=r?.item.choiceHistory?.find(x=>x.at===entry.at);if(!e)return;e.externalComment=comment.value.trim();e.externalReviewedAt=new Date().toISOString();const ok=await save();status.textContent=ok===false?'保存に失敗しました。':'講評を保存しました。';};b.append(prompt,copy,url,open,comment,record,status);parent.append(b);
+}
+function renderSpiChoices(item){
+ const box=el('div','lesson'),title=el('h3');labeledTitle(title,item,active);box.append(title,el('div','muted',[item.source,item.page].filter(Boolean).join(' ')));
+ const section=t=>{const b=el('div','step');b.append(el('h4','',t));box.append(b);return b;};
+ const a=section('① 学習内容・選択式演習');a.append(el('p','',item.description||'説明は未登録。'));addLearningDemo(a,item);
+ let qs=[];try{qs=parseSpiChoices(item.choiceQuestions);}catch(e){a.append(el('p','muted',e.message));}
+ if(!qs.length){if(item.question)a.append(mathParagraph(item.question));a.append(el('p','muted','選択肢・正解データは未登録です。教材登録後に演習できます。'));}
+ else{
+ let remaining=qs.length;const picks=Array(qs.length).fill(null),groups=[],result=el('div','info'),submit=el('button','btn primary',qs.some(q=>q.correct===null)?'解答を確定・採点依頼準備':'解答を確定・自動採点'),retry=el('button','btn','もう一度解く');result.hidden=true;retry.hidden=true;submit.disabled=true;
+ qs.forEach((q,i)=>{const g=el('fieldset','spi-choice-group');g.append(el('legend','',(i+1)+'. '+q.prompt));q.options.forEach((opt,j)=>{const l=el('label','spi-choice-option'),r=el('input');r.type='radio';r.name='spi-choice-'+i;r.value=String(j);r.onchange=()=>{if(picks[i]===null)remaining--;picks[i]=j;submit.disabled=remaining!==0;};l.append(r,mathParagraph(opt));g.append(l);});groups.push(g);a.append(g);});
+ submit.onclick=async()=>{if(picks.some(x=>x===null)||submit.disabled)return;submit.disabled=true;groups.forEach(g=>g.disabled=true);const graded=qs.map((q,i)=>q.correct===null?null:picks[i]===q.correct),total=graded.filter(x=>x!==null).length,correct=graded.filter(x=>x===true).length;const r=find(item.id);if(!r)return;const it=r.item;const entry={at:new Date().toISOString(),picks:[...picks],questions:cloneExamData(qs),correct,total,externalPending:qs.some(q=>q.correct===null)};(it.choiceHistory??=[]).push(entry);if(total===qs.length&&correct===total){it.practiceDone=true;it.quizDone=true;}const ok=await save();result.replaceChildren(el('strong','',total?`${correct} / ${total} 問 正解`:'回答完了（正誤判定なし）'));qs.forEach((q,i)=>{result.append(el('p','',`${i+1}. ${graded[i]===null?'回答：'+q.options[picks[i]]:graded[i]?'正解':'不正解｜正解：'+q.options[q.correct]}`));if(q.explanation)result.append(mathParagraph(q.explanation));});if(ok===false)result.append(el('p','','保存失敗：バックアップしてください。'));if(entry.externalPending)renderSpiExternal(result,item,qs,entry);result.hidden=false;retry.hidden=false;refreshProgressDisplays();};
+ retry.onclick=()=>{remaining=qs.length;picks.fill(null);groups.forEach(g=>{g.disabled=false;g.querySelectorAll('input').forEach(r=>r.checked=false);});result.hidden=true;retry.hidden=true;submit.disabled=true;};
+ a.append(submit,retry,result);const last=item.choiceHistory?.at(-1);if(last){a.append(el('p','muted',last.total?'前回：'+last.correct+' / '+last.total+' 問正解':'前回：回答済み'));if(last.externalPending&&last.picks?.length===(last.questions||qs).length){const prior=el('div','info');renderSpiExternal(prior,item,last.questions||qs,last);a.append(prior);}}
+ }
+ return finishSpiLesson(box,a,item,section);
+}
+
 function renderLesson(item){
+if(active!=='非言語能力問題')return renderSpiChoices(item);
 const {qtext,placeholder,common,paperH,drawPrintedQuestions}=answerPaperLayout(item);
 strokes=[];
 drawing=false;
@@ -1043,7 +1077,7 @@ const paperInner=el('div','paper-inner');paperInner.append(paperQuestion,cv);she
 const workspace=el('div','answer-workspace');
 workspace.append(shell);
 a.append(workspace);
-const sketchHint=el('p','sketch-mode-hint','📜 スクロールモード：答案欄を縦にスクロールできるにゃ。答案欄を1回タップすると筆記モードへ。');
+const sketchHint=el('p','sketch-mode-hint','閲覧モード：答案欄をタップしてA4回答モードを開くにゃ。');
 workspace.append(sketchHint);
 const tools=el('div','tools'),color=el('input');
 color.type='color';
@@ -1079,7 +1113,7 @@ tools.append(fullPNG);
 eraseGroup.append(eraseRow);
 tools.append(eraseGroup);
 workspace.append(tools);
-const openAnswer=el('button','btn primary open-answer','大型答案を開く');
+const openAnswer=el('button','btn primary open-answer','回答モードを開く');
 const closeAnswer=el('button','btn editor-only','保存して閉じる');
 const modeBtn=el('button','btn editor-only','移動モード');
 const penMode=el('select','editor-only');
@@ -1800,7 +1834,7 @@ modeBtn.textContent=writingMode?'筆記中':'移動中';
 compactMode.textContent=writingMode?"筆記中":"移動中";
 shell.classList.toggle("position-fixed",writingMode);
 compactMode.disabled=locked;for(const b of [compactMode,modeBtn]){b.style.background=writingMode?'#1755cc':'';b.style.color=writingMode?'#fff':'';b.setAttribute('aria-pressed',String(writingMode));}
-sketchHint.textContent=locked?'🔒 確定済み答案：閲覧・ピンチ拡縮・縦横移動・PNG保存可':workspace.classList.contains('expanded')?(writingMode?'筆記モード：書き込み可能。移動モードで用紙をスクロール。':'移動モード：1本指でスクロール、2本指で用紙を拡大・縮小。'):'答案欄をタップしてA4編集画面を開くにゃ。'}
+sketchHint.textContent=locked?'🔒 確定済み答案：閲覧・ピンチ拡縮・縦横移動・PNG保存可':workspace.classList.contains('expanded')?(writingMode?'筆記モード：書き込み可能。移動モードで用紙をスクロール。':'移動モード：1本指でスクロール、2本指で用紙を拡大・縮小。'):'答案欄をタップしてA4回答モードを開くにゃ。'}
 let answerBackHandler=null;
 function closeWorkspace(fromBack=false){
 
@@ -1935,7 +1969,7 @@ for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lost
 
 function setLock(v){locked=v;
 setWritingMode(false);
-openAnswer.textContent=v?'保存済み答案を閲覧':'大型答案を開く';
+openAnswer.textContent=v?'保存済み答案を閲覧':'回答モードを開く';
 cv.classList.toggle('locked',v);
 undo.disabled=v||!history.length;
 forward.disabled=v||!future.length;
@@ -1994,7 +2028,8 @@ if(r?.item.image&&r.item.answerLocked){setLock(true);
 status.textContent='保存済み答案を表示中。解き直すときは「もう一度解く」を押してにゃ。'}});
 
 
-if(item.hint){a.append(el('h4','','公式・重要ポイント'),el('p','',item.hint))}a=section('③ 理解度・メモ');
+return finishSpiLesson(box,a,item,section)}
+function finishSpiLesson(box,a,item,section){if(item.hint){a.append(el('h4','','公式・重要ポイント'),el('p','',item.hint))}a=section('③ 理解度・メモ');
 const sel=el('select');
 for(const x of ['未学習','学習中','復習要','理解済み']){let op=el('option','',x);
 op.value=x;
@@ -2014,7 +2049,7 @@ save()}};
 a.append(note);
 const edit=el('button','btn','この学習項目を編集'),del=el('button','btn','削除');
 edit.onclick=()=>showEditor(active,opened,item.id);
-del.onclick=()=>{if(item.answerHistory?.length||item.exerciseRecord?.answerHistory?.length||item.exerciseRecord?.image){alert('この学習項目には保存済みの採点履歴があるため削除できないにゃ。履歴を保持したまま利用してにゃ。');
+del.onclick=()=>{if(item.choiceHistory?.length||item.answerHistory?.length||item.exerciseRecord?.answerHistory?.length||item.exerciseRecord?.image){alert('この学習項目には保存済みの採点履歴があるため削除できないにゃ。履歴を保持したまま利用してにゃ。');
 return}if(!confirm('この項目と手書き記録を削除する？'))return;
 let r=find(item.id);
 if(r){r.items.splice(r.i,1);
@@ -2030,7 +2065,7 @@ $('fSubject').replaceChildren();
 for(const s of order){let op=el('option','',s);
 op.value=s;
 $('fSubject').append(op)}$('fSubject').value=sub;
-$('fSubject').onchange=()=>fillCats();
+$('fSubject').onchange=()=>{fillCats();syncChoiceField();};function syncChoiceField(){$('spiChoiceField').hidden=$('fSubject').value==='非言語能力問題';}syncChoiceField();
 function fillCats(){const val=$('fSubject').value,prev=$('fCat').value;
 $('fCat').replaceChildren();
 for(const c of Object.keys(state.subjects[val].categories)){const op=el('option','',c);
@@ -2038,7 +2073,7 @@ op.value=c;
 $('fCat').append(op)}$('fCat').value=Object.hasOwn(state.subjects[val].categories,prev)?prev:Object.keys(state.subjects[val].categories)[0]}fillCats();
 $('fCat').value=cat;
 if(id){const r=find(id);
-if(r){for(const k of ['level','source','sourceType','page','title','description','question','answer','explanation','hint','quiz','quizAnswer','demoType','provenance','classification','sourceImageIds'])if(f.elements[k])f.elements[k].value=r.item[k]||''}}$('editorTitle').textContent=id?'学習項目を編集':'学習項目を追加';
+if(r){f.elements.choiceQuestions.value=r.item.choiceQuestions?JSON.stringify(r.item.choiceQuestions,null,2):'';for(const k of ['level','source','sourceType','page','title','description','question','answer','explanation','hint','quiz','quizAnswer','demoType','provenance','classification','sourceImageIds'])if(f.elements[k])f.elements[k].value=r.item[k]||''}}$('editorTitle').textContent=id?'学習項目を編集':'学習項目を追加';
 editor.hidden=false;
 editor.scrollIntoView({block:'start'});
 }
@@ -2047,12 +2082,14 @@ const f=$('form'),o=Object.fromEntries(new FormData(f).entries()),sub=o.subject,
 delete o.subject;
 delete o.category;
 if(!o.title.trim())return;
+let choiceQuestions;try{choiceQuestions=parseSpiChoices(o.choiceQuestions);}catch(e){alert(e.message);return;}
+
 
 const duplicate=Object.values(state.subjects[sub].categories).flat().find(it=>it.id!==editingId&&duplicateMaterial(it,o,sub));
 if(duplicate){alert('同じ画像・出典・学習内容の登録が見つかったにゃ。新規追加せず、既存項目「'+duplicate.title+'」を編集して統合してにゃ。');
 return}
 const old=editingId?find(editingId):null;
-const item={id:old?.item.id||'exam-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),title:o.title,level:o.level,source:o.source,sourceType:o.sourceType||'参考書',sourceImageIds:o.sourceImageIds||'',classification:o.classification||'',page:o.page,description:o.description,provenance:o.provenance||'',question:o.question,answer:o.answer,explanation:o.explanation,demoType:o.demoType||'none',quiz:old?.item.quiz||'',quizAnswer:old?.item.quizAnswer||'',hint:o.hint,mastery:old?.item.mastery||'未学習',practiceDone:old?.item.practiceDone||false,quizDone:old?.item.quizDone||false,note:old?.item.note||'',image:old?.item.image||'',editableStrokes:old?.item.editableStrokes,editableBase:old?.item.editableBase,judgment:null,answerHistory:old?.item.answerHistory||[],answerLocked:old?.item.answerLocked||false};
+const item={...old?.item,choiceQuestions,id:old?.item.id||'exam-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),title:o.title,level:o.level,source:o.source,sourceType:o.sourceType||'参考書',sourceImageIds:o.sourceImageIds||'',classification:o.classification||'',page:o.page,description:o.description,provenance:o.provenance||'',question:o.question,answer:o.answer,explanation:o.explanation,demoType:o.demoType||'none',quiz:old?.item.quiz||'',quizAnswer:old?.item.quizAnswer||'',hint:o.hint,mastery:old?.item.mastery||'未学習',practiceDone:old?.item.practiceDone||false,quizDone:old?.item.quizDone||false,note:old?.item.note||'',image:old?.item.image||'',editableStrokes:old?.item.editableStrokes,editableBase:old?.item.editableBase,judgment:old?.item.judgment??null,answerHistory:old?.item.answerHistory||[],answerLocked:old?.item.answerLocked||false};
 if(old)old.items.splice(old.i,1);
 state.subjects[sub].categories[cat].push(item);
 active=sub;
@@ -2216,6 +2253,7 @@ function prepareBulk(raw, current){
   const dest=next.subjects[entry.subject].categories; let old=null,oldCat=null;
   for(const sub of order)for(const [cat,arr] of Object.entries(next.subjects[sub].categories))for(const it of arr)if(it.id===entry.id){if(sub!==entry.subject)throw Error('別科目のIDと重複：'+entry.id);old=it;oldCat=cat;}
   const data={};for(const k of fields)if(Object.hasOwn(entry,k)){if(typeof entry[k]!=='string')throw Error(k+' は文字列で指定してください');data[k]=entry[k];}
+  if(Object.hasOwn(entry,'choiceQuestions'))data.choiceQuestions=parseSpiChoices(entry.choiceQuestions);
   if(data.graphSpec)parseMakerGraph(data.graphSpec);
   if(old){Object.assign(old,data);updated++;continue;}
   if(Object.values(dest).flat().some(it=>duplicateMaterial(it,data,entry.subject))){duplicates++;continue;}
