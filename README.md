@@ -1,4 +1,4 @@
-# SPI Master 1.0.5
+# SPI Master 1.0.6
 
 Android: JDK 17, Gradle 8.9, SDK 35. Build with `gradle -p android :app:assembleRelease`.
 The app uses the single-file `index.html` as a bundled offline asset.
@@ -10,3 +10,5 @@ The app uses the single-file `index.html` as a bundled offline asset.
 
 ## Curriculum updates
 The separately maintained public `spi-materials` branch contains `catalog.json`. Increment its revision for each change, retaining stable IDs and all previously published entries. The app checks asynchronously after startup and applies at home. See the catalog branch README for its schema and privacy rules. No answers, backup data, signing keys or source textbook images are sent to the repository.
+
+The top screen shows the applied catalog revision as P001, P002, ... independently of the Android app version. A successful catalog save increments the displayed P number; offline use shows the last saved revision.
