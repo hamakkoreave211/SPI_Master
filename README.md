@@ -1,4 +1,4 @@
-# SPI Master 1.0.7
+# SPI ÉRUDITION 1.0.8
 
 Android: JDK 17, Gradle 8.9, SDK 35. Build with `gradle -p android :app:assembleRelease`.
 The app uses the single-file `index.html` as a bundled offline asset.
